@@ -3402,3 +3402,23 @@ summary::-webkit-details-marker {
 
 /* Preserve the old workflow bookmark at the platform section. */
 .legacy-section-anchor { display: block; scroll-margin-top: 6rem; }
+
+/* Homepage fleet spotlight: visible without opening a product tab. */
+.consumption-section { padding-block:clamp(28px,5vw,66px); }
+.consumption-card { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr); align-items:center; gap:clamp(20px,4vw,54px); padding:clamp(20px,4vw,44px); background:#f0f7f8; border:1px solid #b5c9d2; border-radius:20px; }
+.consumption-copy .eyebrow { margin-bottom:8px; }
+.consumption-copy h2 { margin:0 0 10px; }
+.consumption-copy>p:not(.eyebrow) { margin:0 0 18px; }
+.consumption-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+.consumption-links .button { text-align:center; }
+.consumption-figure { min-width:0; margin:0; padding:16px; border:1px solid #afc4cf; border-radius:14px; background:#fff; }
+.consumption-figure figcaption, .consumption-chart p { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:2px 10px; }
+.consumption-figure figcaption { margin-bottom:10px; }
+.consumption-figure figcaption span, .consumption-chart p span { color:#456076; font-size:.78rem; }
+.consumption-charts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.consumption-chart { min-width:0; padding:9px; border:1px solid #d0dfe6; border-radius:8px; }
+.consumption-chart p { margin:0 0 3px; font-size:.86rem; }
+.consumption-chart svg { display:block; width:100%; height:auto; }
+.consumption-chart text { fill:#456076; font-family:inherit; font-size:11px; }
+@media (max-width:850px) { .consumption-card { grid-template-columns:1fr; } }
+@media (max-width:500px) { .consumption-charts { grid-template-columns:1fr; } }
