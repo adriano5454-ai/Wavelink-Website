@@ -28,7 +28,26 @@ const site=path.resolve(__dirname,'../site'),origin='https://www.mywavelink.com'
     assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),origin+'/'+file);
     assert.equal(await p.locator('link[rel=alternate][hreflang="'+peer+'"]').getAttribute('href'),origin+'/'+pages[peer]);
     assert.equal(await p.locator('h1').count(),1);
-    assert(await p.locator('a[href^="https://demo.mywavelink.com"]').isVisible());
+    const demo = p.locator('a[href^="https://demo.mywavelink.com"]');
+    assert.equal(await demo.getAttribute('href'),'https://demo.mywavelink.com/__demo/public?area=fleet');
+    assert(await demo.isVisible());
+    if(lang==='pt-BR'){
+     assert.match(await demo.getAttribute('aria-describedby'),/demo-idioma/);
+     assert.match(await p.locator('#demo-idioma').innerText(),/Home.*Português/);
+     for(const link of [p.locator('header .brand'),p.locator('footer a').first()]){
+      assert.equal(await link.getAttribute('href'),'operacoes-offshore.html');
+     }
+     await p.getByRole('link',{name:'Solicitar uma apresentação'}).click();
+     assert.equal(new URL(p.url()).pathname,'/operacoes-offshore.html');
+     assert.equal(new URL(p.url()).hash,'#contato');
+     assert.equal(await p.locator('html').getAttribute('lang'),'pt-BR');
+     const heroDemo=p.locator('.hero a[aria-describedby="demo-idioma"]');
+     assert.equal(await heroDemo.getAttribute('href'),'https://demo.mywavelink.com/__demo/public?area=inventory');
+     assert.match(await p.locator('#demo-idioma').innerText(),/demo abre em inglês.*Home.*Português/);
+     assert.equal(await p.locator('link[hreflang=en]').getAttribute('href'),origin+'/');
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+     await p.goBack();
+    }
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     if(process.env.QA_OUTPUT&&((width===1360&&lang==='en')||(width===390&&lang==='pt-BR')))
      await p.screenshot({path:path.join(process.env.QA_OUTPUT,'fleet-guide-'+lang+'.png'),fullPage:true});

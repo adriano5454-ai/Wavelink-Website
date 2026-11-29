@@ -9,7 +9,14 @@ DEMO_ENTRY='https://demo.mywavelink.com/__demo/public'
 HOME_HERO_DEMO_LINKS={DEMO_ENTRY} | {f'{DEMO_ENTRY}?area={area}' for area in ('inventory', 'hr', 'it')}
 HOME_DEMO_LINKS=HOME_HERO_DEMO_LINKS | {f'{DEMO_ENTRY}?area={area}' for area in ('fleet', 'readiness')}
 DEMO_LINK_COUNTS={'privacy.html':2,'404.html':1}
-WORKFLOW_DEMOS={'offshore-crew-rotation-software.html':f'{DEMO_ENTRY}?area=hr','offshore-equipment-inventory.html':f'{DEMO_ENTRY}?area=inventory'}
+EXPECTED_DEMOS = {
+ 'index.html': HOME_DEMO_LINKS,
+ 'offshore-crew-rotation-software.html': {DEMO_ENTRY, f'{DEMO_ENTRY}?area=hr'},
+ 'offshore-equipment-inventory.html': {DEMO_ENTRY, f'{DEMO_ENTRY}?area=inventory'},
+ 'offshore-fleet-operations.html': {f'{DEMO_ENTRY}?area=fleet'},
+ 'operacoes-de-frota-offshore.html': {f'{DEMO_ENTRY}?area=fleet'},
+ 'operacoes-offshore.html': {f'{DEMO_ENTRY}?area={area}' for area in ('inventory', 'hr', 'readiness')},
+}
 class Page(HTMLParser):
  def __init__(self,text):
   super().__init__();self.ids=[];self.links=[];self.assets=[];self.h1=0;self.text=[];self.scripts=[];self.feed(text)
@@ -31,9 +38,8 @@ def main():
   demo_links=[a for a in page.links if urlsplit(a.get('href','')).hostname=='demo.mywavelink.com']
   if name in DEMO_LINK_COUNTS and len(demo_links)!=DEMO_LINK_COUNTS[name]:errors.append(name+': missing public demo link')
   destinations={a.get('href') for a in demo_links}
-  if name=='index.html' and destinations!=HOME_DEMO_LINKS:errors.append(name+': expected general and module-specific demo entry points')
-  if name in WORKFLOW_DEMOS and destinations!={DEMO_ENTRY,WORKFLOW_DEMOS[name]}:errors.append(name+': expected general and workflow demo entry points')
-  elif name not in ('index.html',*WORKFLOW_DEMOS) and destinations-{DEMO_ENTRY}:errors.append(name+': unexpected public demo destination')
+  if destinations != EXPECTED_DEMOS.get(name, {DEMO_ENTRY}):
+   errors.append(name+': unexpected public demo destination')
   for a in page.links:
    u=urlsplit(a.get('href',''))
    if u.scheme or u.netloc:
