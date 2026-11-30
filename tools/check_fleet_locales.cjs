@@ -31,6 +31,12 @@ const site=path.resolve(__dirname,'../site'),origin='https://www.mywavelink.com'
     const demo = p.locator('a[href^="https://demo.mywavelink.com"]');
     assert.equal(await demo.getAttribute('href'),'https://demo.mywavelink.com/__demo/public?area=fleet');
     assert(await demo.isVisible());
+    assert(await demo.evaluate(a=>{
+     const intro=document.querySelector('main .page-lede');
+     const firstSection=document.querySelector('main section');
+     return intro.nextElementSibling.contains(a) &&
+      Boolean(a.compareDocumentPosition(firstSection) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }),lang+' Fleet demo follows the lead and precedes the guide sections');
     if(lang==='pt-BR'){
      assert.match(await demo.getAttribute('aria-describedby'),/demo-idioma/);
      assert.match(await p.locator('#demo-idioma').innerText(),/Home.*Português/);

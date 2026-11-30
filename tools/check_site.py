@@ -97,7 +97,7 @@ def main():
  for term in ['localStorage','sessionStorage','document.cookie','XMLHttpRequest','fetch(']:
   if term in js:errors.append('Unexpected website data operation: '+term)
  for name in pages:
-  if 'styles.css?v=3.3.10' not in (SITE/name).read_text(encoding='utf-8'):errors.append(name+': stale cache version')
+  if 'styles.css?v=3.3.11' not in (SITE/name).read_text(encoding='utf-8'):errors.append(name+': stale cache version')
  if '<source media="(max-width: 740px)" srcset="assets/offshore-operations-small.webp">' not in home:errors.append('Missing responsive hero image')
  if 'prefers-reduced-motion' not in css:errors.append('Missing reduced motion handling')
  if re.search(r'(?:email sign-in|two-step verification).{0,60}planned',home,re.I):errors.append('Stale planned security label')

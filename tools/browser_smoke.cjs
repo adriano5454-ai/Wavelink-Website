@@ -151,7 +151,7 @@ const widths = [320,390,600,740,741,768,900,1000,1001,1024,1100,1101,1150,1151,1
         await page.goto('https://www.mywavelink.com/'+name,{waitUntil:'load'});await noOverflow(page,width+'/'+name);
         await checkDemoLinks(page,name==='privacy.html'?2:1);
       }
-      for(const [file,area] of [['offshore-equipment-inventory.html','inventory'],['offshore-cargo-manifests.html',null],['offshore-shift-handovers.html',null],['offshore-crew-rotation-software.html','hr']]){
+      for(const [file,area] of [['offshore-equipment-inventory.html','inventory'],['offshore-cargo-manifests.html','fleet'],['offshore-shift-handovers.html',null],['offshore-crew-rotation-software.html','hr']]){
         await page.goto('https://www.mywavelink.com/',{waitUntil:'load'});
         await page.locator('footer a[href="'+file+'"]').click();
         assert.equal(new URL(page.url()).pathname,'/'+file);
